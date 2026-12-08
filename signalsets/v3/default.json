@@ -3,7 +3,8 @@
     { "hdr": "DA10", "type": "engine" },
     { "hdr": "DA11", "type": "engine" },
     { "hdr": "DA1D", "type": "transmission" },
-    { "hdr": "DA1E", "type": "transmission" }
+    { "hdr": "DA1E", "type": "transmission" },
+    { "hdr": "DA60", "type": "cluster" }
   ],
   "commands": [
 { "hdr": "DA0E", "rax": "0E", "dbg": true, "cmd": {"22": "2610"}, "freq": 1,
@@ -113,10 +114,23 @@
     {"id": "ODYSSEY_MISFIRE_5", "path": "ECU", "fmt": {"bix": 336, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count, cylinder 5"},
     {"id": "ODYSSEY_MISFIRE_6", "path": "ECU", "fmt": {"bix": 352, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count, cylinder 6"}
   ]},
+{ "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "2665"}, "freq": 30,
+  "signals": [
+    {"id": "ODYSSEY_DRIVE_TM", "path": "Engine", "fmt": {"bix": 64, "len": 16, "max": 65535, "unit": "seconds" }, "name": "Drive time since engine start", "description": "Placed by position and range, not confirmed against a standard reading. It counts up one per second from engine start and returns to 0 when the engine restarts. Layout and readings from the Civic."}
+  ]},
 { "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "2666"}, "freq": 5, "filter": { "from": 2018 },
   "signals": [
     {"id": "ODYSSEY_EOT_VAR_3", "path": "Engine", "fmt": {"bix": 88,  "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Engine oil temperature, variant 3"},
     {"id": "ODYSSEY_EOT_VAR_4", "path": "Engine", "fmt": {"bix": 112, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Engine oil temperature, variant 4"}
+  ]},
+{ "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "2681"}, "freq": 30,
+  "signals": [
+    {"id": "ODYSSEY_BAT_SNS_V", "path": "Electrical", "fmt": {"bix": 48, "len": 16, "max": 65.53, "div": 1000, "unit": "volts" }, "name": "Battery voltage at the battery sensor", "description": "Placed by position and range, not confirmed against a standard reading. Reads 14.4-14.6 V while charging, about 0.1 V below the engine computer's module voltage. Layout and readings from the Civic."}
+  ]},
+{ "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "268E"}, "freq": 30,
+  "signals": [
+    {"id": "ODYSSEY_FUEL_PRESSURE_PF", "path": "Engine", "fmt": {"bix": 48, "len": 16, "max": 40000, "mul": 10, "unit": "kilopascal" }, "name": "Fuel pressure converted from PF sensor", "description": "Placed by position and range, not confirmed against a standard PID. First of the listed contents; reads 500-1130 counts on the 2023, 5.0-11.3 MPa at 10 kPa a count, the size of the fuel rail pressure Service 01 reads there (5040-5350 kPa, untimed). Layout and readings from the Pilot."},
+    {"id": "ODYSSEY_FUEL_PRESSURE_DI", "path": "Engine", "fmt": {"bix": 64, "len": 16, "max": 40000, "mul": 10, "unit": "kilopascal" }, "name": "Direct injection fuel pressure",         "description": "Placed by position and range, not confirmed against a standard PID. Second of the listed contents; within 20 counts of the PF reading in all six 2023 replies, so a second measure of the same rail. Layout and readings from the Pilot."}
   ]},
 { "hdr": "DA11", "rax": "11", "cmd": {"22": "2610"}, "freq": 1, "filter": { "to": 2017 }, "dbgfilter": { "to": 2012, "from": 2014 },
   "signals": [
@@ -131,9 +145,18 @@
   "signals": [
     {"id": "ODYSSEY_VTEC_VALVE_CTRL", "path": "Engine", "fmt": {"bix": 175, "len": 1, "max": 1, "unit": "offon" }, "name": "VTEC valve control", "description": "VTEC works by switching between two (or sometimes three) different camshaft profiles by engaging or disengaging a mechanism that locks the valve rocker arms together. When VTEC is OFF, the engine operates using the standard cam profile, which is typically optimized for fuel efficiency and low-end torque. When VTEC is ON, the system switches to a high-performance cam profile that allows the valves to open wider and for a longer duration, enabling better airflow at higher RPMs for increased power."}
   ]},
+{ "hdr": "DA11", "rax": "11", "dbg": true, "cmd": {"22": "2613"}, "freq": 1,
+  "signals": [
+    {"id": "ODYSSEY_EVAP_PC_LOAD", "path": "Engine", "fmt": {"bix": 48,  "len": 8,  "max": 99.61, "mul": 100, "div": 255, "unit": "percent" }, "name": "Evaporative purge control load"},
+    {"id": "ODYSSEY_AC_P_RAW_CNT", "path": "Engine", "fmt": {"bix": 120, "len": 16, "max": 65535,                         "unit": "scalar"  }, "name": "Air conditioning pressure, raw count"}
+  ]},
 { "hdr": "DA11", "rax": "11", "cmd": {"22": "2660"}, "freq": 5, "filter": { "to": 2017 }, "dbgfilter": { "to": 2009, "years": [2012], "from": 2016 },
   "signals": [
     {"id": "ODYSSEY_RUNTM_V2", "path": "Clocks", "fmt": {"bix": 368, "len": 16, "max": 65535, "unit": "seconds" }, "name": "Time since engine start", "description": "How long it's been since the engine started."}
+  ]},
+{ "hdr": "DA11", "rax": "11", "dbg": true, "cmd": {"22": "2661"}, "freq": 1,
+  "signals": [
+    {"id": "ODYSSEY_ELD_ELEC_LOAD_DUTY", "path": "Engine", "fmt": {"bix": 136, "len": 8, "max": 127, "div": 2, "unit": "amps" }, "name": "Electric load detector current"}
   ]},
 { "hdr": "DA11", "rax": "11", "cmd": {"22": "2662"}, "freq": 5, "filter": { "to": 2017 }, "dbgfilter": { "to": 2009, "years": [2012], "from": 2016 },
   "signals": [
@@ -241,6 +264,10 @@
 { "hdr": "DA60", "rax": "60", "cmd": {"22": "7029"}, "freq": 1, "filter": { "from": 2018 }, "dbgfilter": { "years": [2019, 2022], "from": 2026 },
   "signals": [
     {"id": "ODYSSEY_FLV", "path": "Fuel", "fmt": {"bix": 96, "len": 16, "max": 655, "div": 100, "unit": "liters" }, "name": "Fuel level", "suggestedMetric": "fuelTankLevel"}
+  ]},
+{ "hdr": "DA60", "rax": "60", "dbg": true, "cmd": {"22": "702A"}, "freq": 30,
+  "signals": [
+    {"id": "ODYSSEY_RANGE", "path": "Fuel", "fmt": {"bix": 96, "len": 16, "max": 2000, "unit": "kilometers" }, "name": "Estimated range", "description": "Placed by position and range, not confirmed against a standard PID. Tracks the fuel level read at DA60 22 7029 in proportion in timed 2019 replies (472, 470 and 469 km beside 50.6 to 50.3 L; 463 and 460 km beside 49.6 and 49.3 L), and reads 610-625 km on the 2023. Kilometers by magnitude. Layout and readings from the Pilot."}
   ]}
 ]
 }
